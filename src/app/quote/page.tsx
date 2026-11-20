@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useDomSync } from "@/lib/useDomSync";
+import AcordFields from "@/components/AcordFields";
 import Link from "next/link";
 import { CheckCircle, ArrowRight, ArrowLeft, Phone, Zap } from "lucide-react";
 
@@ -17,6 +18,7 @@ export default function QuotePage() {
   useDomSync();
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [selectedCoverages, setSelectedCoverages] = useState<string[]>([]);
   const [formData, setFormData] = useState({
     "contractor-name": "",
@@ -36,7 +38,6 @@ export default function QuotePage() {
     vehicle_value: "",
     accessories_description: "",
     accessories_value: "",
-    current_policy_number: "",
     current_policy_start_date: "",
     current_policy_expiration_date: "",
     current_coverage_limits: "",
@@ -54,12 +55,18 @@ export default function QuotePage() {
     );
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setSubmitError("");
     const payload = new FormData();
     payload.append("form-name", "quote");
     Object.entries(formData).forEach(([k, v]) => payload.append(k, v));
     payload.append("coverage-types", selectedCoverages.join(", "));
+
+    // ACORD intake fields are uncontrolled inputs on this step: read what the visitor entered from the form.
+    new FormData(e.currentTarget).forEach((v, k) => {
+      if (typeof v === "string" && v !== "" && !payload.has(k) && k !== "form-name") payload.append(k, v);
+    });
 
     // multipart, not urlencoded: the licence and insurance-card fields are file inputs
     // and a urlencoded body would send only their filenames. Only the active wizard step
@@ -69,8 +76,13 @@ export default function QuotePage() {
       const el = document.getElementById(id) as HTMLInputElement | null;
       if (el?.files?.[0]) payload.append(id, el.files[0]);
     }
-    await fetch('/__forms.html', { method: "POST", body: payload });
-    setSubmitted(true);
+    try {
+      const res = await fetch('/__forms.html', { method: "POST", body: payload });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setSubmitted(true);
+    } catch {
+      setSubmitError("Sorry, we could not send your request. Please try again, or call 844-967-5247.");
+    }
   };
 
   if (submitted) {
@@ -541,18 +553,6 @@ export default function QuotePage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1.5">Current policy number *</label>
-                    <input
-                      name="current_policy_number"
-                      type="text"
-                      required
-                      value={formData["current_policy_number" as keyof typeof formData]}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-slate-900 bg-white"
-                      
-                    />
-                  </div>
-                  <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1.5">Policy start date *</label>
                     <input
                       name="current_policy_start_date"
@@ -594,6 +594,12 @@ export default function QuotePage() {
                   </div>
                 </div>
               </div>
+
+              <AcordFields />
+
+              {submitError && (
+                <p role="alert" className="text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-3">{submitError}</p>
+              )}
 
               <div className="flex gap-3">
                 <button

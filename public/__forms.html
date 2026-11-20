@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <body>
-  <form name="quote" data-netlify="true" hidden>
+  <form name="quote" data-netlify="true" enctype="multipart/form-data" hidden>
     <input name="contractor-name" type="text" />
     <input name="business-name" type="text" />
     <input name="phone" type="tel" />
@@ -20,10 +20,148 @@
     <input type="text" name="vehicle_value" />
     <textarea name="accessories_description"></textarea>
     <input type="text" name="accessories_value" />
-    <input type="text" name="current_policy_number" />
     <input type="text" name="current_policy_start_date" />
     <input type="text" name="current_policy_expiration_date" />
     <input type="text" name="current_coverage_limits" />
+    <!-- ACORD intake fields (optional) -->
+    <input type="text" name="fein" />
+    <input type="text" name="entityTypeOther" />
+    <input type="text" name="dba" />
+    <textarea name="businessDescription"></textarea>
+    <input type="text" name="yearsInBusiness" />
+    <input type="text" name="annualRevenue" />
+    <input type="text" name="fullTimeEmployees" />
+    <input type="text" name="partTimeEmployees" />
+    <input type="text" name="annualPayroll" />
+    <input type="text" name="desiredEffectiveDate" />
+    <input type="text" name="physicalCity" />
+    <input type="text" name="physicalZip" />
+    <input type="text" name="physicalCounty" />
+    <input type="text" name="mailingAddress" />
+    <input type="text" name="mailingCity" />
+    <input type="text" name="mailingZip" />
+    <input type="text" name="currentCarrierName" />
+    <input type="text" name="lossCount" />
+    <input type="text" name="lossDate" />
+    <input type="text" name="lossAmountPaid" />
+    <input type="text" name="lossAmountReserved" />
+    <textarea name="lossDescription"></textarea>
+    <textarea name="lossAdditional"></textarea>
+    <input type="text" name="additionalInsuredName" />
+    <input type="text" name="certificateHolderName" />
+    <textarea name="certificateHolderAddress"></textarea>
+    <input type="text" name="percentSubcontracted" />
+    <input type="text" name="subcontractorCost" />
+    <input type="text" name="entityType" />
+    <input type="text" name="physicalState" />
+    <input type="text" name="premisesCityLimits" />
+    <input type="text" name="premisesInterest" />
+    <input type="text" name="mailingSameAsPhysical" />
+    <input type="text" name="mailingState" />
+    <input type="text" name="glTrigger" />
+    <input type="text" name="lossesLast3Years" />
+    <input type="text" name="lossLineOfBusiness" />
+    <input type="text" name="lossHistoryStatus" />
+    <input type="text" name="usesSubcontractors" />
+    <input type="text" name="subsProvideCOI" />
+    <input type="text" name="glEachOccurrence" />
+    <input type="text" name="glGeneralAggregate" />
+    <input type="text" name="glProductsCompOpsAggregate" />
+    <input type="text" name="glPersonalAdvertisingInjury" />
+    <input type="text" name="glDamageToRentedPremises" />
+    <input type="text" name="glMedicalExpense" />
+    <input type="text" name="yn_buildingLeasedToOthers" />
+    <input type="text" name="yn_applicantSubsidiary" />
+    <input type="text" name="yn_applicantHasSubsidiaries" />
+    <input type="text" name="yn_safetyProgramsExist" />
+    <input type="text" name="yn_exposureFlammables" />
+    <input type="text" name="yn_otherInsurance" />
+    <input type="text" name="yn_coverageTerminated" />
+    <input type="text" name="yn_pastAllegations" />
+    <input type="text" name="yn_indictedOrConvicted" />
+    <input type="text" name="yn_safetyViolations" />
+    <input type="text" name="yn_negativeFinancialAction" />
+    <input type="text" name="yn_judgementOrLien" />
+    <input type="text" name="yn_businessInTrust" />
+    <input type="text" name="yn_foreignOperations" />
+    <input type="text" name="yn_otherVentures" />
+    <input type="text" name="yn_possessDrones" />
+    <input type="text" name="yn_hireDroneOperators" />
+    <input type="text" name="yn_priorExclusionUninsured" />
+    <textarea name="ynExplain_priorExclusionUninsured"></textarea>
+    <input type="text" name="yn_tailCoveragePurchased" />
+    <textarea name="ynExplain_tailCoveragePurchased"></textarea>
+    <input type="text" name="yn_drawsPlansForOthers" />
+    <textarea name="ynExplain_drawsPlansForOthers"></textarea>
+    <input type="text" name="yn_blastingOrExplosives" />
+    <textarea name="ynExplain_blastingOrExplosives"></textarea>
+    <input type="text" name="yn_excavationOrEarthMoving" />
+    <textarea name="ynExplain_excavationOrEarthMoving"></textarea>
+    <input type="text" name="yn_subsRequireLowerLimits" />
+    <textarea name="ynExplain_subsRequireLowerLimits"></textarea>
+    <input type="text" name="yn_subsWorkWithoutCOI" />
+    <textarea name="ynExplain_subsWorkWithoutCOI"></textarea>
+    <input type="text" name="yn_leaseEquipmentToOthers" />
+    <textarea name="ynExplain_leaseEquipmentToOthers"></textarea>
+    <input type="text" name="yn_installServiceDemoProducts" />
+    <textarea name="ynExplain_installServiceDemoProducts"></textarea>
+    <input type="text" name="yn_foreignProducts" />
+    <input type="text" name="yn_researchAndDevelopment" />
+    <textarea name="ynExplain_researchAndDevelopment"></textarea>
+    <input type="text" name="yn_guaranteesWarranties" />
+    <textarea name="ynExplain_guaranteesWarranties"></textarea>
+    <input type="text" name="yn_aircraftSpaceProducts" />
+    <textarea name="ynExplain_aircraftSpaceProducts"></textarea>
+    <input type="text" name="yn_productsRecalled" />
+    <textarea name="ynExplain_productsRecalled"></textarea>
+    <input type="text" name="yn_productsRepackagedUnderLabel" />
+    <textarea name="ynExplain_productsRepackagedUnderLabel"></textarea>
+    <input type="text" name="yn_productsUnderOthersLabel" />
+    <textarea name="ynExplain_productsUnderOthersLabel"></textarea>
+    <input type="text" name="yn_vendorsCoverageRequired" />
+    <textarea name="ynExplain_vendorsCoverageRequired"></textarea>
+    <input type="text" name="yn_sellsToOtherNamedInsured" />
+    <textarea name="ynExplain_sellsToOtherNamedInsured"></textarea>
+    <input type="text" name="yn_medicalFacilities" />
+    <textarea name="ynExplain_medicalFacilities"></textarea>
+    <input type="text" name="yn_radioactiveExposure" />
+    <textarea name="ynExplain_radioactiveExposure"></textarea>
+    <input type="text" name="yn_hazardousMaterialOps" />
+    <textarea name="ynExplain_hazardousMaterialOps"></textarea>
+    <input type="text" name="yn_operationsSoldAcquired" />
+    <textarea name="ynExplain_operationsSoldAcquired"></textarea>
+    <input type="text" name="yn_rentOrLoanEquipment" />
+    <textarea name="ynExplain_rentOrLoanEquipment"></textarea>
+    <input type="text" name="yn_watercraftDocksFloats" />
+    <textarea name="ynExplain_watercraftDocksFloats"></textarea>
+    <input type="text" name="yn_parkingFacilities" />
+    <textarea name="ynExplain_parkingFacilities"></textarea>
+    <input type="text" name="yn_parkingFeeCharged" />
+    <textarea name="ynExplain_parkingFeeCharged"></textarea>
+    <input type="text" name="yn_recreationFacilities" />
+    <textarea name="ynExplain_recreationFacilities"></textarea>
+    <input type="text" name="yn_lodgingOperations" />
+    <input type="text" name="yn_swimmingPool" />
+    <input type="text" name="yn_socialEvents" />
+    <textarea name="ynExplain_socialEvents"></textarea>
+    <input type="text" name="yn_athleticTeams" />
+    <input type="text" name="yn_structuralAlterations" />
+    <textarea name="ynExplain_structuralAlterations"></textarea>
+    <input type="text" name="yn_demolitionExposure" />
+    <textarea name="ynExplain_demolitionExposure"></textarea>
+    <input type="text" name="yn_activeJointVentures" />
+    <textarea name="ynExplain_activeJointVentures"></textarea>
+    <input type="text" name="yn_leaseEmployees" />
+    <input type="text" name="yn_laborInterchange" />
+    <textarea name="ynExplain_laborInterchange"></textarea>
+    <input type="text" name="yn_dayCareFacilities" />
+    <textarea name="ynExplain_dayCareFacilities"></textarea>
+    <input type="text" name="yn_crimesOnPremises" />
+    <textarea name="ynExplain_crimesOnPremises"></textarea>
+    <input type="text" name="yn_formalSafetyPolicy" />
+    <textarea name="ynExplain_formalSafetyPolicy"></textarea>
+    <input type="text" name="yn_promotionalSafetyClaims" />
+    <textarea name="ynExplain_promotionalSafetyClaims"></textarea>
     <input type="file" name="drivers_license_upload" />
     <input type="file" name="insurance_card_upload" />
 </form>

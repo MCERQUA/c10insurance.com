@@ -22,17 +22,25 @@ export default function ContactPage() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
+  const [submitError, setSubmitError] = useState("");
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await fetch('/__forms.html', {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({
-        "form-name": "contact",
-        ...formData,
-      }).toString(),
-    });
-    setSubmitted(true);
+    setSubmitError("");
+    try {
+      const res = await fetch('/__forms.html', {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          "form-name": "contact",
+          ...formData,
+        }).toString(),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setSubmitted(true);
+    } catch {
+      setSubmitError("Sorry, we could not send your message. Please try again, or call 844-967-5247.");
+    }
   };
 
   return (
@@ -224,6 +232,10 @@ export default function ContactPage() {
                       className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-slate-900 placeholder-slate-400 resize-none"
                     />
                   </div>
+
+                  {submitError && (
+                    <p role="alert" className="text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-3">{submitError}</p>
+                  )}
 
                   <button
                     type="submit"

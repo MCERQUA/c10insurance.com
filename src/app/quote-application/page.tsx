@@ -531,7 +531,7 @@ export default function QuoteApplicationPage() {
                   id="c10-prior_auto_insurance_details"
                   name="prior_auto_insurance_details"
                   rows={3}
-                  placeholder="Policy number, dates covered, and whose policy it is if it belongs to a family member in the same household."
+                  placeholder="Carrier name, dates covered, and whose policy it is if it belongs to a family member in the same household."
                   className={`${inputClass} resize-none`}
                 />
               </div>
