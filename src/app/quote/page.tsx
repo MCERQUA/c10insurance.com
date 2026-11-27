@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useDomSync } from "@/lib/useDomSync";
 import AcordFields from "@/components/AcordFields";
+import AcordYnStep from "@/components/AcordYnStep";
+import { validateYnStep, ynStepPayload } from "@/lib/acordYnSpec";
 import Link from "next/link";
 import { CheckCircle, ArrowRight, ArrowLeft, Phone, Zap } from "lucide-react";
 
@@ -19,6 +21,22 @@ export default function QuotePage() {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  // ACORD 125/126 yes/no answers + follow-ups, keyed by posted name (yn_*, ynExplain_*, general_*__*, ...)
+  const [yn, setYn] = useState<Record<string, string>>({});
+  const [ynMsg, setYnMsg] = useState("");
+  const setYnVal = (k: string, v: string) => {
+    setYnMsg("");
+    setYn((x) => ({ ...x, [k]: v }));
+  };
+  const nextFromYn = () => {
+    const problem = validateYnStep(yn);
+    if (problem) {
+      setYnMsg(problem.msg);
+      document.getElementById(`f-${problem.key}`)?.focus();
+      return;
+    }
+    setStep(4);
+  };
   const [selectedCoverages, setSelectedCoverages] = useState<string[]>([]);
   const [formData, setFormData] = useState({
     "contractor-name": "",
@@ -62,6 +80,8 @@ export default function QuotePage() {
     payload.append("form-name", "quote");
     Object.entries(formData).forEach(([k, v]) => payload.append(k, v));
     payload.append("coverage-types", selectedCoverages.join(", "));
+    // answered yn_* questions + their Yes follow-ups; unanswered questions are not sent
+    Object.entries(ynStepPayload(yn)).forEach(([k, v]) => payload.append(k, v));
 
     // ACORD intake fields are uncontrolled inputs on this step: read what the visitor entered from the form.
     new FormData(e.currentTarget).forEach((v, k) => {
@@ -138,7 +158,7 @@ export default function QuotePage() {
 
         {/* Progress */}
         <div className="flex items-center gap-3 mb-8">
-          {[1, 2, 3].map((s) => (
+          {[1, 2, 3, 4].map((s) => (
             <div key={s} className="flex items-center gap-3 flex-1">
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition-colors ${
@@ -149,7 +169,7 @@ export default function QuotePage() {
               >
                 {s < step ? <CheckCircle size={16} /> : s}
               </div>
-              {s < 3 && (
+              {s < 4 && (
                 <div
                   className={`flex-1 h-1 rounded transition-colors ${
                     s < step ? "bg-brand-700" : "bg-slate-200"
@@ -167,6 +187,9 @@ export default function QuotePage() {
             Business Details
           </span>
           <span className={step >= 3 ? "text-brand-700 font-medium" : ""}>
+            Underwriting
+          </span>
+          <span className={step >= 4 ? "text-brand-700 font-medium" : ""}>
             Coverage Needs
           </span>
         </div>
@@ -367,6 +390,37 @@ export default function QuotePage() {
                   }
                   className="flex-1 flex items-center justify-center gap-2 px-6 py-4 bg-brand-700 text-white font-bold rounded-xl hover:bg-brand-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
+                  Continue to Underwriting Questions
+                  <ArrowRight size={18} />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: ACORD 125/126 underwriting questions */}
+          {step === 3 && (
+            <div className="space-y-5">
+              <h2 className="text-xl font-bold text-slate-900 mb-2">
+                Step 3: Underwriting Questions
+              </h2>
+              <AcordYnStep vals={yn} setVal={setYnVal} />
+              {ynMsg && (
+                <p role="alert" className="text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-3">{ynMsg}</p>
+              )}
+              <div className="flex gap-3">
+                <button
+                  type="button"
+                  onClick={() => setStep(2)}
+                  className="flex items-center gap-2 px-6 py-4 min-h-11 border border-slate-200 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 transition-colors"
+                >
+                  <ArrowLeft size={18} />
+                  Back
+                </button>
+                <button
+                  type="button"
+                  onClick={nextFromYn}
+                  className="flex-1 flex items-center justify-center gap-2 px-6 py-4 min-h-11 bg-brand-700 text-white font-bold rounded-xl hover:bg-brand-800 transition-colors"
+                >
                   Continue to Coverage Selection
                   <ArrowRight size={18} />
                 </button>
@@ -374,11 +428,11 @@ export default function QuotePage() {
             </div>
           )}
 
-          {/* Step 3: Coverage Needs */}
-          {step === 3 && (
+          {/* Step 4: Coverage Needs */}
+          {step === 4 && (
             <div className="space-y-5">
               <h2 className="text-xl font-bold text-slate-900 mb-2">
-                Step 3: Coverage Needed
+                Step 4: Coverage Needed
               </h2>
               <p className="text-sm text-slate-500 mb-6">
                 Select all the coverages you&apos;re interested in. Not sure?
@@ -604,7 +658,7 @@ export default function QuotePage() {
               <div className="flex gap-3">
                 <button
                   type="button"
-                  onClick={() => setStep(2)}
+                  onClick={() => setStep(3)}
                   className="flex items-center gap-2 px-6 py-4 border border-slate-200 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 transition-colors"
                 >
                   <ArrowLeft size={18} />

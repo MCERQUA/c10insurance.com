@@ -1,4 +1,4 @@
-import { ENTITY_TYPES, GL_LIMIT_FIELDS, LOSS_LINES, LOSS_STATUS, STATES, YES_NO_QUESTIONS } from "@/lib/acord-fields";
+import { ENTITY_TYPES, GL_LIMIT_FIELDS, LOSS_LINES, LOSS_STATUS, STATES } from "@/lib/acord-fields";
 
 // ACORD 125/126 intake fields. Every control is OPTIONAL and uncontrolled: the quote page reads them
 // from the form element at submit time. Y/N are radio pairs or placeholder selects, never lone checkboxes.
@@ -50,7 +50,6 @@ export default function AcordFields() {
       <fieldset className={box}>
         <legend className={legend}>Business</legend>
         <div className={grid}>
-          <Text name="fein" label="FEIN (Federal Tax ID)" placeholder="12-3456789" />
           <Sel name="entityType" label="Business entity type" options={ENTITY_TYPES} />
           <Text name="entityTypeOther" label="If other, describe" />
           <Text name="dba" label="DBA / trade name (if any)" />
@@ -129,24 +128,6 @@ export default function AcordFields() {
           <Sel name="subsProvideCOI" label="Do your subcontractors provide certificates of insurance?" options={yn} />
         </div>
       </fieldset>
-
-      <details className={box}>
-        <summary className="cursor-pointer text-sm font-semibold text-slate-800">General underwriting questions ({YES_NO_QUESTIONS.length}, optional)</summary>
-        <div className="mt-4 space-y-4">
-          {YES_NO_QUESTIONS.map((q) => (
-            <fieldset key={q.key} className="border-b border-slate-100 pb-3">
-              <legend className="text-sm text-slate-700 mb-1">{q.label}</legend>
-              <div className="flex gap-6 text-sm text-slate-700">
-                <label className="flex items-center gap-2"><input type="radio" name={`yn_${q.key}`} value="Yes" className="h-4 w-4" /> Yes</label>
-                <label className="flex items-center gap-2"><input type="radio" name={`yn_${q.key}`} value="No" className="h-4 w-4" /> No</label>
-              </div>
-              {q.explain && (
-                <textarea name={`ynExplain_${q.key}`} rows={2} maxLength={136} placeholder="If yes, please explain" aria-label={`${q.label} - explanation`} className={inputCls + " mt-2"}></textarea>
-              )}
-            </fieldset>
-          ))}
-        </div>
-      </details>
     </div>
   );
 }

@@ -5,7 +5,7 @@ import Footer from "@/components/ui/Footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://c10insurance.com"),
-  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "32x32" }] },
+  icons: { icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/favicon.svg", type: "image/svg+xml" }], apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }] },
   title: {
     default: "C10 Insurance | California Electrical Contractor Insurance",
     template: "%s | C10 Insurance",
