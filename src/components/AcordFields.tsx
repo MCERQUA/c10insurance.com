@@ -53,6 +53,7 @@ export default function AcordFields() {
           <Sel name="entityType" label="Business entity type" options={ENTITY_TYPES} />
           <Text name="entityTypeOther" label="If other, describe" />
           <Text name="dba" label="DBA / trade name (if any)" />
+          <Text name="businessStartDate" label="Business start date" type="date" />
           <Text name="yearsInBusiness" label="Years in business" type="number" min={0} />
           <Text name="annualRevenue" label="Annual revenue, exact (dollars)" type="number" min={0} />
           <Text name="fullTimeEmployees" label="Full-time employees" type="number" min={0} />
@@ -70,6 +71,7 @@ export default function AcordFields() {
           <Sel name="physicalState" label="Physical state" options={STATES} />
           <Text name="physicalZip" label="Physical ZIP code" inputMode="numeric" />
           <Text name="physicalCounty" label="County of physical address" />
+          <Area name="locationDescription" label="Describe this location (office, shop, yard, job-site base)" />
           <Sel name="premisesCityLimits" label="Premises location" options={["Inside City Limits", "Outside City Limits"]} />
           <Sel name="premisesInterest" label="Do you own or rent the premises?" options={["Owner", "Tenant"]} />
           <Sel name="mailingSameAsPhysical" label="Is your mailing address the same as the physical address?" options={yn} />
@@ -85,6 +87,7 @@ export default function AcordFields() {
         <div className={grid}>
           {GL_LIMIT_FIELDS.map((f) => <Sel key={f.name} name={f.name} label={f.label} options={f.options} />)}
           <Sel name="glTrigger" label="Coverage trigger" options={["Occurrence", "Claims Made"]} />
+          <Sel name="glAggregateAppliesTo" label="General aggregate applies to" options={["Per Policy", "Per Project", "Per Location"]} />
         </div>
       </fieldset>
 
@@ -92,6 +95,7 @@ export default function AcordFields() {
         <legend className={legend}>Current insurance</legend>
         <div className={grid}>
           <Text name="currentCarrierName" label="Current carrier name" />
+          <Sel name="billingPlan" label="Preferred billing plan" options={["Agency Bill", "Direct Bill"]} />
         </div>
       </fieldset>
 

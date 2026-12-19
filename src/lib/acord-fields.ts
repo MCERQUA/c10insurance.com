@@ -128,7 +128,7 @@ export const ENTITY_TYPES = ['Individual', 'Partnership', 'Corporation', 'LLC', 
 export const STATES = ['AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY','DC']
 
 export const ACORD_TEXT_FIELD_NAMES: string[] = [
-  'fein', 'entityTypeOther', 'dba', 'businessDescription', 'yearsInBusiness', 'annualRevenue',
+  'fein', 'entityTypeOther', 'dba', 'businessStartDate', 'locationDescription', 'businessDescription', 'yearsInBusiness', 'annualRevenue',
   'fullTimeEmployees', 'partTimeEmployees', 'annualPayroll', 'desiredEffectiveDate',
   'physicalCity', 'physicalZip', 'physicalCounty',
   'mailingAddress', 'mailingCity', 'mailingZip',
@@ -139,7 +139,7 @@ export const ACORD_TEXT_FIELD_NAMES: string[] = [
 ]
 export const ACORD_SELECT_FIELD_NAMES: string[] = [
   'entityType', 'physicalState', 'premisesCityLimits', 'premisesInterest', 'mailingSameAsPhysical', 'mailingState',
-  'glTrigger', 'lossesLast3Years', 'lossLineOfBusiness', 'lossHistoryStatus', 'usesSubcontractors', 'subsProvideCOI',
+  'glTrigger', 'glAggregateAppliesTo', 'billingPlan', 'lossesLast3Years', 'lossLineOfBusiness', 'lossHistoryStatus', 'usesSubcontractors', 'subsProvideCOI',
 ]
 
 export const ACORD_GAP_FIELD_NAMES: string[] = [
